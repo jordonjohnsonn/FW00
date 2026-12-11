@@ -21,8 +21,8 @@
 */
 
 const SITE = {
-  title: "Showcase",
-  tagline: "Selected pieces",
+  title: "FW00",
+  tagline: "",
 };
 
 const PIECES = [
