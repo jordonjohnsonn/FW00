@@ -38,7 +38,7 @@ const PIECES = [
   {
     id: "black-cargo-shorts",
     image: "images/black-cargo-shorts.jpg",
-    title: "S/S16 RICK OWENS CYCLOPSE BOXER CARGO SHORTS",
+    title: "S/S16 RICK OWENS CYCLOPS BOXER CARGO SHORTS",
     details: {
     },
     essay: `
