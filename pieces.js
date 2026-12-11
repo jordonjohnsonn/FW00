@@ -59,7 +59,11 @@ const PIECES = [
     id: "corduroy-waist-jeans",
     image: "images/corduroy-waist-jeans.jpg",
     title: "F/W11 JUNYA WATANABE CDG X LEVIS WH-P904",
-    photos: [],
+    photos: [
+      "images/corduroy-waist-jeans-1.jpg",
+      "images/corduroy-waist-jeans-2.jpg",
+      "images/corduroy-waist-jeans-3.jpg",
+    ],
     details: {
     },
     essay: `
