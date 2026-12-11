@@ -12,13 +12,15 @@
               (put your photos in the "images" folder).
               Leave it as "" and that piece is hidden from the site.
     title   : the name of the piece
+    photos  : extra photos shown as small thumbnails under the main one,
+              e.g. ["images/back.jpg", "images/label.jpg"]. Leave [] for none.
     details : any facts you want listed, as "Label": "Value" pairs.
               Add or remove lines freely.
     essay   : your writing. It goes between the two backticks ( ` ).
               Leave a blank line between paragraphs.
               Line breaks and quotes are fine. Just don't type a backtick.
   After changing titles or adding/removing photos, run:  node build.js
-  (it creates a page with a readable web address for each piece)
+  (it gives each piece a readable web address that opens it on the home page)
   ============================================================
 */
 
@@ -32,6 +34,7 @@ const PIECES = [
     id: "raw-denim-jeans",
     image: "images/raw-denim-jeans.jpg",
     title: "F/W16 RICK OWENS MASTODON RAW SELVEDGE DENIM",
+    photos: [],
     details: {
     },
     essay: `
@@ -41,6 +44,7 @@ const PIECES = [
     id: "black-cargo-shorts",
     image: "images/black-cargo-shorts.jpg",
     title: "S/S16 RICK OWENS CYCLOPS BOXER CARGO SHORTS",
+    photos: [],
     details: {
     },
     essay: `
@@ -50,6 +54,7 @@ const PIECES = [
     id: "corduroy-waist-jeans",
     image: "images/corduroy-waist-jeans.jpg",
     title: "F/W11 JUNYA WATANABE CDG X LEVIS WH-P904",
+    photos: [],
     details: {
     },
     essay: `
@@ -59,6 +64,7 @@ const PIECES = [
     id: "piece-4",
     image: "",
     title: "",
+    photos: [],
     details: {
     },
     essay: `
@@ -68,6 +74,7 @@ const PIECES = [
     id: "piece-5",
     image: "",
     title: "",
+    photos: [],
     details: {
     },
     essay: `
@@ -77,6 +84,7 @@ const PIECES = [
     id: "piece-6",
     image: "",
     title: "",
+    photos: [],
     details: {
     },
     essay: `
@@ -86,6 +94,7 @@ const PIECES = [
     id: "piece-7",
     image: "",
     title: "",
+    photos: [],
     details: {
     },
     essay: `
@@ -95,6 +104,7 @@ const PIECES = [
     id: "piece-8",
     image: "",
     title: "",
+    photos: [],
     details: {
     },
     essay: `
@@ -104,6 +114,7 @@ const PIECES = [
     id: "piece-9",
     image: "",
     title: "",
+    photos: [],
     details: {
     },
     essay: `
@@ -113,6 +124,7 @@ const PIECES = [
     id: "piece-10",
     image: "",
     title: "",
+    photos: [],
     details: {
     },
     essay: `
@@ -122,6 +134,7 @@ const PIECES = [
     id: "piece-11",
     image: "",
     title: "",
+    photos: [],
     details: {
     },
     essay: `
@@ -131,6 +144,7 @@ const PIECES = [
     id: "piece-12",
     image: "",
     title: "",
+    photos: [],
     details: {
     },
     essay: `
@@ -140,6 +154,7 @@ const PIECES = [
     id: "piece-13",
     image: "",
     title: "",
+    photos: [],
     details: {
     },
     essay: `
@@ -149,6 +164,7 @@ const PIECES = [
     id: "piece-14",
     image: "",
     title: "",
+    photos: [],
     details: {
     },
     essay: `
@@ -158,6 +174,7 @@ const PIECES = [
     id: "piece-15",
     image: "",
     title: "",
+    photos: [],
     details: {
     },
     essay: `
@@ -167,6 +184,7 @@ const PIECES = [
     id: "piece-16",
     image: "",
     title: "",
+    photos: [],
     details: {
     },
     essay: `
@@ -176,6 +194,7 @@ const PIECES = [
     id: "piece-17",
     image: "",
     title: "",
+    photos: [],
     details: {
     },
     essay: `
@@ -185,6 +204,7 @@ const PIECES = [
     id: "piece-18",
     image: "",
     title: "",
+    photos: [],
     details: {
     },
     essay: `
@@ -194,6 +214,7 @@ const PIECES = [
     id: "piece-19",
     image: "",
     title: "",
+    photos: [],
     details: {
     },
     essay: `
@@ -203,6 +224,7 @@ const PIECES = [
     id: "piece-20",
     image: "",
     title: "",
+    photos: [],
     details: {
     },
     essay: `
@@ -212,6 +234,7 @@ const PIECES = [
     id: "piece-21",
     image: "",
     title: "",
+    photos: [],
     details: {
     },
     essay: `
@@ -221,6 +244,7 @@ const PIECES = [
     id: "piece-22",
     image: "",
     title: "",
+    photos: [],
     details: {
     },
     essay: `
@@ -230,6 +254,7 @@ const PIECES = [
     id: "piece-23",
     image: "",
     title: "",
+    photos: [],
     details: {
     },
     essay: `
@@ -239,6 +264,7 @@ const PIECES = [
     id: "piece-24",
     image: "",
     title: "",
+    photos: [],
     details: {
     },
     essay: `

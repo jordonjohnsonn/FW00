@@ -162,3 +162,58 @@ html.intro .site-footer { opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .tile, .site-header h1 .ch { transition: none !important; }
 }
+
+/* ---------- Piece opened below its row ---------- */
+.detail {
+  grid-column: 1 / -1;
+  overflow: hidden;
+  height: 0;
+  opacity: 0;
+  transition: height 0.45s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.3s ease;
+}
+.detail-inner {
+  position: relative;
+  padding: 36px 0 56px;
+  margin: 12px 0 18px;
+  border-bottom: 1px solid #e8e8e8;
+}
+.detail-close {
+  position: absolute; top: 2px; right: -6px;
+  background: none; border: 0; cursor: pointer;
+  font-size: 26px; line-height: 1; color: #8a8a8a; padding: 4px 6px;
+}
+.detail-close:hover { color: #111; }
+.detail-main { width: auto; max-width: 100%; max-height: 560px; margin: 0 auto 40px; }
+.detail-strip { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: -26px 0 40px; }
+.detail-strip img { width: 64px; height: 64px; object-fit: cover; cursor: pointer; opacity: 0.55; transition: opacity 0.2s; }
+.detail-strip img:hover, .detail-strip img.on { opacity: 1; }
+.detail-strip img.on { outline: 1px solid #111; outline-offset: 2px; }
+.detail h2 { margin: 0 0 24px; font-size: 14px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; }
+.detail .details { margin-bottom: 32px; }
+.detail .essay { font-size: 15px; }
+.tile.active img.loaded { opacity: 1; }
+
+/* reveal: each block slides up and fades in, one after another */
+.detail-inner > * {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.detail.revealed .detail-inner > * { opacity: 1; transform: none; }
+.detail-inner > .detail-close { transition-delay: 0.25s; }
+.detail-inner > .detail-main  { transition-delay: 0.12s; }
+.detail-inner > .detail-strip { transition-delay: 0.22s; }
+.detail-inner > h2            { transition-delay: 0.30s; }
+.detail-inner > .details      { transition-delay: 0.38s; }
+.detail-inner > .essay        { transition-delay: 0.46s; }
+/* the line above the panel draws across as it opens */
+.detail-inner::before {
+  content: ""; position: absolute; top: -1px; left: 50%; right: 50%;
+  border-top: 1px solid #111;
+  transition: left 0.5s cubic-bezier(0.65, 0, 0.25, 1), right 0.5s cubic-bezier(0.65, 0, 0.25, 1), border-color 0.6s ease 0.5s;
+}
+.detail.revealed .detail-inner::before { left: 0; right: 0; border-color: #e8e8e8; }
+
+@media (prefers-reduced-motion: reduce) {
+  .detail, .detail-inner > *, .detail-inner::before { transition: none !important; }
+}

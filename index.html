@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FW00</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=mxjj71y2">
+  <link rel="stylesheet" href="style.css?v=mxjlb4tk">
   <script>
     // Play the intro once per visit (not when coming back from a piece page),
     // and never for people who have asked their device for reduced motion.
@@ -28,8 +28,8 @@
 
   <footer class="site-footer" id="site-footer"></footer>
 
-  <script src="pieces.js?v=mxjj71y2"></script>
-  <script src="slug.js?v=mxjj71y2"></script>
+  <script src="pieces.js?v=mxjlb4tk"></script>
+  <script src="slug.js?v=mxjlb4tk"></script>
   <script>
     document.getElementById("site-footer").textContent = "\u00a9 " + new Date().getFullYear() + " " + SITE.title;
     document.title = SITE.title;
@@ -46,9 +46,12 @@
 
     const grid = document.getElementById("grid");
     const slugs = pieceSlugs(PIECES);
-    for (const p of PIECES) {
-      if (!p.image) continue;   // no photo yet: don't show this slot at all
+    const shown = PIECES.filter(p => p.image);
+    // Photo paths always start from the site root, so they work whatever the address bar shows.
+    const abs = src => /^(\/|https?:)/.test(src) ? src : "/" + src;
+    const thumbOf = src => abs(src).replace(/^\/images\//, "/images/thumbs/");
 
+    for (const p of shown) {
       const a = document.createElement("a");
       a.className = "tile";
       a.href = "/" + slugs[p.id] + "/";
@@ -56,23 +59,150 @@
       const img = document.createElement("img");
       // The grid uses a square, centred copy from images/thumbs/ if there is one;
       // otherwise it falls back to the full photo.
-      const thumb = p.image.replace(/^images\//, "images/thumbs/");
-      img.src = thumb;
+      img.src = thumbOf(p.image);
       img.alt = p.title;
       img.loading = "lazy";
       img.onload = () => img.classList.add("loaded");
       img.onerror = () => {
-        if (img.src.indexOf("/thumbs/") !== -1) img.src = p.image;   // no square copy: use the full photo
+        if (img.src.indexOf("/thumbs/") !== -1) img.src = abs(p.image);   // no square copy: use the full photo
         else a.remove();                                            // photo missing: hide it
       };
 
-      const overlay = document.createElement("span");
-      overlay.className = "overlay";
-      overlay.textContent = p.title;
-
-      a.append(img, overlay);
+      a.append(img);
+      a.addEventListener("click", e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;  // let "open in new tab" work
+        e.preventDefault();
+        openPiece(a, p);
+      });
       grid.append(a);
     }
+
+    // ---------- A piece opens below its row ----------
+    let openPanel = null, openTile = null;
+
+    function setAddress(path) {
+      try { history.replaceState(null, "", path); } catch (e) {}
+    }
+
+    function closePanel(instant) {
+      if (!openPanel) return;
+      const panel = openPanel;
+      openPanel = null;
+      if (openTile) openTile.classList.remove("active");
+      openTile = null;
+      setAddress("/");
+      document.title = SITE.title;
+      if (instant) { panel.remove(); return; }
+      panel.classList.remove("revealed");
+      panel.style.height = panel.scrollHeight + "px";
+      requestAnimationFrame(() => { panel.style.height = "0px"; panel.style.opacity = "0"; });
+      setTimeout(() => panel.remove(), 500);
+    }
+
+    function buildPanel(p) {
+      const panel = document.createElement("section");
+      panel.className = "detail";
+      const inner = document.createElement("div");
+      inner.className = "detail-inner";
+
+      const close = document.createElement("button");
+      close.className = "detail-close";
+      close.setAttribute("aria-label", "Close");
+      close.textContent = "×";
+      close.onclick = () => closePanel();
+      inner.append(close);
+
+      const main = document.createElement("img");
+      main.className = "detail-main";
+      main.src = abs(p.image);
+      main.alt = p.title;
+      inner.append(main);
+
+      const photos = [p.image].concat((p.photos || []).filter(Boolean)).map(abs);
+      if (photos.length > 1) {
+        const strip = document.createElement("div");
+        strip.className = "detail-strip";
+        photos.forEach((src, i) => {
+          const t = document.createElement("img");
+          t.src = src;
+          t.alt = p.title + " — photo " + (i + 1);
+          if (i === 0) t.className = "on";
+          t.onclick = () => {
+            main.src = src;
+            strip.querySelectorAll("img").forEach(x => x.classList.toggle("on", x === t));
+          };
+          strip.append(t);
+        });
+        inner.append(strip);
+      }
+
+      const h = document.createElement("h2");
+      h.textContent = p.title;
+      inner.append(h);
+
+      const entries = Object.entries(p.details || {}).filter(([, v]) => String(v).trim());
+      if (entries.length) {
+        const dl = document.createElement("dl");
+        dl.className = "details";
+        for (const [k, v] of entries) {
+          const dt = document.createElement("dt"); dt.textContent = k;
+          const dd = document.createElement("dd"); dd.textContent = v;
+          dl.append(dt, dd);
+        }
+        inner.append(dl);
+      }
+
+      const paras = (p.essay || "").trim().split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+      if (paras.length) {
+        const essay = document.createElement("div");
+        essay.className = "essay";
+        for (const para of paras) {
+          const el = document.createElement("p");
+          el.textContent = para;
+          essay.append(el);
+        }
+        inner.append(essay);
+      }
+
+      panel.append(inner);
+      return panel;
+    }
+
+    function openPiece(tile, p, opts) {
+      opts = opts || {};
+      const same = openTile === tile;
+      closePanel(true);
+      if (same) return;   // clicking the open piece again closes it
+
+      const tiles = [...grid.querySelectorAll(".tile")];
+      const idx = tiles.indexOf(tile);
+      const rowEnd = tiles[Math.min(tiles.length - 1, Math.floor(idx / 3) * 3 + 2)];
+
+      const panel = buildPanel(p);
+      rowEnd.after(panel);
+      tile.classList.add("active");
+      openPanel = panel;
+      openTile = tile;
+      setAddress("/" + slugs[p.id] + "/");
+      document.title = p.title + " — " + SITE.title;
+
+      const inner = panel.firstChild;
+      panel.style.height = "0px";
+      requestAnimationFrame(() => {
+        panel.style.height = inner.scrollHeight + "px";
+        panel.style.opacity = "1";
+        panel.classList.add("revealed");
+      });
+      setTimeout(() => { if (openPanel === panel) panel.style.height = "auto"; }, 500);
+      setTimeout(() => tile.scrollIntoView({ behavior: opts.instant ? "auto" : "smooth", block: "start" }), 50);
+    }
+
+    addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); });
+
+    // Arriving from a piece's own address (e.g. fw00.ca/#fw16-...): open that piece.
+    const wanted = decodeURIComponent(location.hash.slice(1));
+    const wantedPiece = wanted && shown.find(p => slugs[p.id] === wanted);
+    if (wantedPiece) document.documentElement.classList.remove("intro");
 
     // ---------- Intro and fade-in ----------
     function revealGrid() {
@@ -106,6 +236,10 @@
     } else {
       h1.classList.add("static", "letters-in");
       revealGrid();
+      if (wantedPiece) {
+        const tile = grid.querySelectorAll(".tile")[shown.indexOf(wantedPiece)];
+        if (tile) setTimeout(() => openPiece(tile, wantedPiece, { instant: true }), 150);
+      }
     }
   </script>
 </body>
