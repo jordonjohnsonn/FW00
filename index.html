@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FW00</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=mxjliv62">
+  <link rel="stylesheet" href="style.css?v=mxjlk8yr">
   <script>
     // Play the intro once per visit (not when coming back from a piece page),
     // and never for people who have asked their device for reduced motion.
@@ -28,10 +28,15 @@
 
   <footer class="site-footer" id="site-footer"></footer>
 
-  <script src="pieces.js?v=mxjliv62"></script>
-  <script src="slug.js?v=mxjliv62"></script>
+  <script src="pieces.js?v=mxjlk8yr"></script>
+  <script src="slug.js?v=mxjlk8yr"></script>
   <script>
-    document.getElementById("site-footer").textContent = "\u00a9 00-\u221e";
+    const footer = document.getElementById("site-footer");
+    footer.textContent = "\u00a9 00-";
+    const inf = document.createElement("span");
+    inf.className = "infinity";
+    inf.textContent = "\u221e";
+    footer.append(inf);
     document.title = SITE.title;
     const h1 = document.getElementById("site-title");
     [...SITE.title].forEach((c, i) => {
