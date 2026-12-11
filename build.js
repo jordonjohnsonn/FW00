@@ -11,6 +11,13 @@ vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(root, "pieces.js"), "utf8") + "\nthis.SITE = SITE; this.PIECES = PIECES;", ctx);
 const { pieceSlugs } = require("./slug.js");
 
+// Stamp a fresh version on style/script links so browsers don't keep old copies.
+const v = Date.now().toString(36);
+for (const f of ["index.html", "piece-template.html", "piece.html"]) {
+  const file = path.join(root, f);
+  fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace(/\?v=[a-z0-9]+"/g, "?v=" + v + '"'));
+}
+
 const template = fs.readFileSync(path.join(root, "piece-template.html"), "utf8");
 const listFile = path.join(root, ".generated-pages");
 const old = fs.existsSync(listFile) ? fs.readFileSync(listFile, "utf8").split("\n").filter(Boolean) : [];
