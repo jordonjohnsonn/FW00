@@ -23,7 +23,20 @@
     if (SITE.tagline) tagline.textContent = SITE.tagline; else tagline.remove();
 
     const grid = document.getElementById("grid");
+    function blank(el) {
+      const b = document.createElement("div");
+      b.className = "tile blank";
+      el.replaceWith(b);
+    }
+
     for (const p of PIECES) {
+      if (!p.image) {
+        const b = document.createElement("div");
+        b.className = "tile blank";
+        grid.append(b);
+        continue;
+      }
+
       const a = document.createElement("a");
       a.className = "tile";
       a.href = "piece.html?id=" + encodeURIComponent(p.id);
@@ -32,6 +45,7 @@
       img.src = p.image;
       img.alt = p.title;
       img.loading = "lazy";
+      img.onerror = () => blank(a);   // file missing? show a blank square
 
       const overlay = document.createElement("span");
       overlay.className = "overlay";

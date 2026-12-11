@@ -28,7 +28,7 @@
     back.textContent = "← Back to all pieces";
     root.append(back);
 
-    if (!p) {
+    if (!p || !p.image) {
       const msg = document.createElement("p");
       msg.className = "not-found";
       msg.textContent = "That piece couldn't be found.";
