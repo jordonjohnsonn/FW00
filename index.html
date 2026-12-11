@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FW00</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=mxjlhw4l">
+  <link rel="stylesheet" href="style.css?v=mxjliv62">
   <script>
     // Play the intro once per visit (not when coming back from a piece page),
     // and never for people who have asked their device for reduced motion.
@@ -28,8 +28,8 @@
 
   <footer class="site-footer" id="site-footer"></footer>
 
-  <script src="pieces.js?v=mxjlhw4l"></script>
-  <script src="slug.js?v=mxjlhw4l"></script>
+  <script src="pieces.js?v=mxjliv62"></script>
+  <script src="slug.js?v=mxjliv62"></script>
   <script>
     document.getElementById("site-footer").textContent = "\u00a9 00-\u221e";
     document.title = SITE.title;
@@ -88,6 +88,7 @@
       if (!openPanel) return;
       const panel = openPanel;
       openPanel = null;
+      const closedTile = openTile;
       if (openTile) openTile.classList.remove("active");
       openTile = null;
       setAddress("/");
@@ -102,6 +103,11 @@
       panel.style.height = "0px";
       panel.style.opacity = "0";
       setTimeout(() => panel.remove(), 600);
+      // If you'd scrolled down into the text, glide back up to the row.
+      const t = closedTile;
+      if (t && t.getBoundingClientRect().top < 0) {
+        t.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
 
     function buildPanel(p) {
