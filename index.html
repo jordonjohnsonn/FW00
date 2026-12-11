@@ -35,11 +35,17 @@
       a.href = "piece.html?id=" + encodeURIComponent(p.id);
 
       const img = document.createElement("img");
-      img.src = p.image;
+      // The grid uses a square, centred copy from images/thumbs/ if there is one;
+      // otherwise it falls back to the full photo.
+      const thumb = p.image.replace(/^images\//, "images/thumbs/");
+      img.src = thumb;
       img.alt = p.title;
       img.loading = "lazy";
       img.onload = () => img.classList.add("loaded");
-      img.onerror = () => a.remove();   // file missing? hide it
+      img.onerror = () => {
+        if (img.src.indexOf("/thumbs/") !== -1) img.src = p.image;   // no square copy: use the full photo
+        else a.remove();                                            // photo missing: hide it
+      };
 
       const overlay = document.createElement("span");
       overlay.className = "overlay";
