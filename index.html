@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FW00</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=mxjlxufs">
+  <link rel="stylesheet" href="style.css?v=mxjm3y1l">
   <script>
     // Play the intro once per visit (not when coming back from a piece page),
     // and never for people who have asked their device for reduced motion.
@@ -28,8 +28,8 @@
 
   <footer class="site-footer" id="site-footer"></footer>
 
-  <script src="pieces.js?v=mxjlxufs"></script>
-  <script src="slug.js?v=mxjlxufs"></script>
+  <script src="pieces.js?v=mxjm3y1l"></script>
+  <script src="slug.js?v=mxjm3y1l"></script>
   <script>
     const footer = document.getElementById("site-footer");
     // "00-" as text, then an infinity drawn as a thin line so it matches the weight of the 00.
@@ -55,6 +55,26 @@
     const abs = src => /^(\/|https?:)/.test(src) ? src : "/" + src;
     const thumbOf = src => abs(src).replace(/^\/images\//, "/images/thumbs/");
 
+    // Get a piece's photos downloaded and decoded before its animation starts,
+    // so nothing has to load mid-animation. Starts as soon as you hover or touch a photo.
+    const ready = new Map();
+    function prepare(p) {
+      if (ready.has(p.id)) return ready.get(p.id);
+      const load = src => new Promise(res => {
+        const im = new Image();
+        im.decoding = "async";
+        im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => res(im));
+        im.onerror = () => res(null);
+        im.src = src;
+      });
+      const extras = (p.photos || []).filter(Boolean).map(abs);
+      const job = Promise.all([load(abs(p.image))].concat(extras.map(s => load(thumbOf(s)))))
+        .then(list => list[0]);
+      ready.set(p.id, job);
+      return job;
+    }
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+
     for (const p of shown) {
       const a = document.createElement("a");
       a.className = "tile";
@@ -66,6 +86,7 @@
       img.src = thumbOf(p.image);
       img.alt = p.title;
       img.loading = "lazy";
+      img.decoding = "async";
       img.onload = () => img.classList.add("loaded");
       img.onerror = () => {
         if (img.src.indexOf("/thumbs/") !== -1) img.src = abs(p.image);   // no square copy: use the full photo
@@ -73,10 +94,14 @@
       };
 
       a.append(img);
-      a.addEventListener("click", e => {
+      ["pointerenter", "touchstart", "focus"].forEach(ev => a.addEventListener(ev, () => prepare(p), { passive: true }));
+      a.addEventListener("click", async e => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;  // let "open in new tab" work
         e.preventDefault();
-        openPiece(a, p);
+        if (openTile === a) { closePanel(); return; }
+        // Wait for the photo (usually already ready), but never more than a moment.
+        const main = await Promise.race([prepare(p), wait(900)]);
+        openPiece(a, p, { size: main && main.naturalWidth ? [main.naturalWidth, main.naturalHeight] : null });
       });
       grid.append(a);
     }
@@ -114,7 +139,7 @@
       }
     }
 
-    function buildPanel(p) {
+    function buildPanel(p, size) {
       const panel = document.createElement("section");
       panel.className = "detail";
       const inner = document.createElement("div");
@@ -131,6 +156,8 @@
       main.className = "detail-main";
       main.src = abs(p.image);
       main.alt = p.title;
+      main.decoding = "async";
+      if (size) { main.width = size[0]; main.height = size[1]; }
       inner.append(main);
 
       const photos = [p.image].concat((p.photos || []).filter(Boolean)).map(abs);
@@ -139,7 +166,9 @@
         strip.className = "detail-strip";
         photos.forEach((src, i) => {
           const t = document.createElement("img");
-          t.src = src;
+          t.decoding = "async";
+          t.src = thumbOf(src);
+          t.onerror = () => { if (t.src !== src) t.src = src; };
           t.alt = p.title + " — photo " + (i + 1);
           if (i === 0) t.className = "on";
           t.onclick = () => {
@@ -185,14 +214,14 @@
 
     function openPiece(tile, p, opts) {
       opts = opts || {};
-      if (openTile === tile) { closePanel(); return; }   // clicking the open piece again closes it
+      if (openTile === tile) return;
       closePanel(true);
 
       const tiles = [...grid.querySelectorAll(".tile")];
       const idx = tiles.indexOf(tile);
       const rowEnd = tiles[Math.min(tiles.length - 1, Math.floor(idx / 3) * 3 + 2)];
 
-      const panel = buildPanel(p);
+      const panel = buildPanel(p, opts.size);
       rowEnd.after(panel);
       tile.classList.add("active");
       openPanel = panel;
@@ -208,7 +237,10 @@
         panel.classList.add("revealed");
       });
       setTimeout(() => { if (openPanel === panel) panel.style.height = "auto"; }, 500);
-      setTimeout(() => tile.scrollIntoView({ behavior: opts.instant ? "auto" : "smooth", block: "start" }), 50);
+      const top = tile.getBoundingClientRect().top;
+      if (opts.instant || top < 0 || top > window.innerHeight * 0.4) {
+        setTimeout(() => tile.scrollIntoView({ behavior: opts.instant ? "auto" : "smooth", block: "start" }), opts.instant ? 0 : 120);
+      }
     }
 
     addEventListener("keydown", e => { if (e.key === "Escape") closePanel(); });
@@ -221,6 +253,8 @@
     // ---------- Intro and fade-in ----------
     function revealGrid() {
       document.documentElement.classList.remove("intro");
+      const idle = window.requestIdleCallback || (f => setTimeout(f, 1200));
+      idle(() => shown.slice(0, 6).forEach(prepare));
       document.querySelectorAll(".tile").forEach((t, i) => {
         setTimeout(() => t.classList.add("in"), i * 110);
       });
@@ -252,7 +286,8 @@
       revealGrid();
       if (wantedPiece) {
         const tile = grid.querySelectorAll(".tile")[shown.indexOf(wantedPiece)];
-        if (tile) setTimeout(() => openPiece(tile, wantedPiece, { instant: true }), 150);
+        if (tile) Promise.race([prepare(wantedPiece), wait(1500)]).then(main =>
+          openPiece(tile, wantedPiece, { instant: true, size: main && main.naturalWidth ? [main.naturalWidth, main.naturalHeight] : null }));
       }
     }
   </script>

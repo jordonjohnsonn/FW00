@@ -170,6 +170,7 @@ img { display: block; max-width: 100%; }
 }
 .site-header h1.letters-in .ch { opacity: 1; filter: none; }
 .site-header h1.static .ch { transition: none; }
+.site-header h1 { will-change: transform; }
 .site-header h1.moving { transition: transform 1.3s cubic-bezier(0.7, 0, 0.2, 1); }
 
 html.intro, html.intro body { overflow: hidden; }
@@ -184,6 +185,7 @@ html.intro .site-footer { opacity: 0; }
 .detail {
   grid-column: 1 / -1;
   overflow: hidden;
+  contain: paint;
   height: 0;
   opacity: 0;
   transition: height 0.45s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.3s ease;
@@ -200,7 +202,7 @@ html.intro .site-footer { opacity: 0; }
   font-size: 26px; line-height: 1; color: #8a8a8a; padding: 4px 6px;
 }
 .detail-close:hover { color: #111; }
-.detail-main { width: auto; max-width: 100%; max-height: 560px; margin: 0 auto 40px; }
+.detail-main { width: auto; height: auto; max-width: 100%; max-height: 560px; object-fit: contain; margin: 0 auto 40px; }
 .detail-strip { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: -26px 0 40px; }
 .detail-strip img { width: 64px; height: 64px; object-fit: cover; cursor: pointer; opacity: 0.55; transition: opacity 0.2s; }
 .detail-strip img:hover, .detail-strip img.on { opacity: 1; }

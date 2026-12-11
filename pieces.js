@@ -12,7 +12,8 @@
               (put your photos in the "images" folder).
               Leave it as "" and that piece is hidden from the site.
     title   : the name of the piece
-    photos  : extra photos shown as small thumbnails under the main one,
+    photos  : extra photos shown as small thumbnails under the main one
+              (each gets a small square copy in images/thumbs/),
               e.g. ["images/back.jpg", "images/label.jpg"]. Leave [] for none.
     details : any facts you want listed, as "Label": "Value" pairs.
               Add or remove lines freely.
