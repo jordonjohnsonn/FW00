@@ -29,7 +29,7 @@ const PIECES = [
   {
     id: "raw-denim-jeans",
     image: "images/raw-denim-jeans.jpg",
-    title: "F/W16 RICK OWENS MASTODON RAW SALVAGE DENIM",
+    title: "F/W16 RICK OWENS MASTODON RAW SELVEDGE DENIM",
     details: {
     },
     essay: `
@@ -38,7 +38,7 @@ const PIECES = [
   {
     id: "black-cargo-shorts",
     image: "images/black-cargo-shorts.jpg",
-    title: "Black Cargo Shorts",
+    title: "S/S16 RICK OWENS CYCLOPSE BOXER CARGO SHORTS",
     details: {
     },
     essay: `
@@ -47,7 +47,7 @@ const PIECES = [
   {
     id: "corduroy-waist-jeans",
     image: "images/corduroy-waist-jeans.jpg",
-    title: "Corduroy Waist Jeans",
+    title: "F/W11 JUNYA WATANABE CDG X LEVIS WH-P904",
     details: {
     },
     essay: `
