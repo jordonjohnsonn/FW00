@@ -2,75 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FW00</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <header class="site-header">
-    <h1><a href="./" id="site-title"></a></h1>
-  </header>
-  <main class="wrap">
-    <article class="piece" id="piece"></article>
-  </main>
-
-  <footer class="site-footer" id="site-footer"></footer>
-
-  <script src="pieces.js"></script>
+  <script src="/pieces.js"></script>
+  <script src="/slug.js"></script>
   <script>
-    document.getElementById("site-footer").textContent = "\u00a9 " + new Date().getFullYear() + " " + SITE.title;
-    document.getElementById("site-title").textContent = SITE.title;
-
-    const id = new URLSearchParams(location.search).get("id");
-    const p = PIECES.find(x => x.id === id);
-    const root = document.getElementById("piece");
-
-    const back = document.createElement("a");
-    back.className = "back";
-    back.href = "./";
-    back.textContent = "← Back";
-    root.append(back);
-
-    if (!p || !p.image) {
-      const msg = document.createElement("p");
-      msg.className = "not-found";
-      msg.textContent = "That piece couldn't be found.";
-      root.append(msg);
-    } else {
-      document.title = p.title + " — " + SITE.title;
-
-      const img = document.createElement("img");
-      img.src = p.image;
-      img.alt = p.title;
-
-      const h = document.createElement("h2");
-      h.textContent = p.title;
-
-      root.append(img, h);
-
-      const entries = Object.entries(p.details || {}).filter(([, v]) => String(v).trim());
-      if (entries.length) {
-        const dl = document.createElement("dl");
-        dl.className = "details";
-        for (const [k, v] of entries) {
-          const dt = document.createElement("dt"); dt.textContent = k;
-          const dd = document.createElement("dd"); dd.textContent = v;
-          dl.append(dt, dd);
-        }
-        root.append(dl);
-      }
-
-      const essay = document.createElement("div");
-      essay.className = "essay";
-      for (const para of (p.essay || "").trim().split(/\n\s*\n/)) {
-        if (!para.trim()) continue;
-        const el = document.createElement("p");
-        el.textContent = para.trim();
-        essay.append(el);
-      }
-      root.append(essay);
-    }
+    // Old links looked like piece.html?id=...; send them to the new address.
+    var id = new URLSearchParams(location.search).get("id");
+    var s = pieceSlugs(PIECES)[id];
+    location.replace(s ? "/" + s + "/" : "/");
   </script>
-</body>
+</head>
+<body></body>
 </html>

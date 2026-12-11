@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F/W11 JUNYA WATANABE CDG X LEVIS WH-P904 — FW00</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body data-slug="fw11-junya-watanabe-cdg-x-levis-wh-p904">
+  <!-- This page is generated from piece-template.html by build.js. Edit the template, not this file. -->
+  <header class="site-header">
+    <h1><a href="/" id="site-title"></a></h1>
+  </header>
+  <main class="wrap">
+    <article class="piece" id="piece"></article>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="/pieces.js"></script>
+  <script src="/slug.js"></script>
+  <script>
+    document.getElementById("site-footer").textContent = "© " + new Date().getFullYear() + " " + SITE.title;
+    document.getElementById("site-title").textContent = SITE.title;
+
+    const slug = document.body.dataset.slug;
+    const slugs = pieceSlugs(PIECES);
+    const p = PIECES.find(x => slugs[x.id] === slug);
+    const root = document.getElementById("piece");
+
+    const back = document.createElement("a");
+    back.className = "back";
+    back.href = "/";
+    back.textContent = "← Back";
+    root.append(back);
+
+    if (!p) {
+      const msg = document.createElement("p");
+      msg.className = "not-found";
+      msg.textContent = "That piece couldn't be found.";
+      root.append(msg);
+    } else {
+      document.title = p.title + " — " + SITE.title;
+
+      const img = document.createElement("img");
+      img.src = "/" + p.image;
+      img.alt = p.title;
+
+      const h = document.createElement("h2");
+      h.textContent = p.title;
+
+      root.append(img, h);
+
+      const entries = Object.entries(p.details || {}).filter(([, v]) => String(v).trim());
+      if (entries.length) {
+        const dl = document.createElement("dl");
+        dl.className = "details";
+        for (const [k, v] of entries) {
+          const dt = document.createElement("dt"); dt.textContent = k;
+          const dd = document.createElement("dd"); dd.textContent = v;
+          dl.append(dt, dd);
+        }
+        root.append(dl);
+      }
+
+      const essay = document.createElement("div");
+      essay.className = "essay";
+      for (const para of (p.essay || "").trim().split(/\n\s*\n/)) {
+        if (!para.trim()) continue;
+        const el = document.createElement("p");
+        el.textContent = para.trim();
+        essay.append(el);
+      }
+      root.append(essay);
+    }
+  </script>
+</body>
+</html>

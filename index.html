@@ -19,6 +19,7 @@
   <footer class="site-footer" id="site-footer"></footer>
 
   <script src="pieces.js"></script>
+  <script src="slug.js"></script>
   <script>
     document.getElementById("site-footer").textContent = "\u00a9 " + new Date().getFullYear() + " " + SITE.title;
     document.title = SITE.title;
@@ -27,12 +28,13 @@
     if (SITE.tagline) tagline.textContent = SITE.tagline; else tagline.remove();
 
     const grid = document.getElementById("grid");
+    const slugs = pieceSlugs(PIECES);
     for (const p of PIECES) {
       if (!p.image) continue;   // no photo yet: don't show this slot at all
 
       const a = document.createElement("a");
       a.className = "tile";
-      a.href = "piece.html?id=" + encodeURIComponent(p.id);
+      a.href = "/" + slugs[p.id] + "/";
 
       const img = document.createElement("img");
       // The grid uses a square, centred copy from images/thumbs/ if there is one;

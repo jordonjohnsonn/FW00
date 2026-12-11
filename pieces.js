@@ -17,6 +17,8 @@
     essay   : your writing. It goes between the two backticks ( ` ).
               Leave a blank line between paragraphs.
               Line breaks and quotes are fine. Just don't type a backtick.
+  After changing titles or adding/removing photos, run:  node build.js
+  (it creates a page with a readable web address for each piece)
   ============================================================
 */
 
