@@ -29,7 +29,7 @@ const PIECES = [
   {
     id: "raw-denim-jeans",
     image: "images/raw-denim-jeans.jpg",
-    title: "Raw Denim Jeans",
+    title: "F/W16 RICK OWENS MASTODON RAW SALVAGE DENIM",
     details: {
     },
     essay: `
