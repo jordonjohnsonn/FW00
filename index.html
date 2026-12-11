@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FW00</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=mxjlfl1j">
+  <link rel="stylesheet" href="style.css?v=mxjlhw4l">
   <script>
     // Play the intro once per visit (not when coming back from a piece page),
     // and never for people who have asked their device for reduced motion.
@@ -28,8 +28,8 @@
 
   <footer class="site-footer" id="site-footer"></footer>
 
-  <script src="pieces.js?v=mxjlfl1j"></script>
-  <script src="slug.js?v=mxjlfl1j"></script>
+  <script src="pieces.js?v=mxjlhw4l"></script>
+  <script src="slug.js?v=mxjlhw4l"></script>
   <script>
     document.getElementById("site-footer").textContent = "\u00a9 00-\u221e";
     document.title = SITE.title;
@@ -93,10 +93,15 @@
       setAddress("/");
       document.title = SITE.title;
       if (instant) { panel.remove(); return; }
+      // Fix the current height in pixels first (browsers can't animate from "auto"),
+      // then fold it shut while the content fades down.
+      panel.style.height = panel.offsetHeight + "px";
+      void panel.offsetHeight;   // make the browser register that height
       panel.classList.remove("revealed");
-      panel.style.height = panel.scrollHeight + "px";
-      requestAnimationFrame(() => { panel.style.height = "0px"; panel.style.opacity = "0"; });
-      setTimeout(() => panel.remove(), 500);
+      panel.classList.add("closing");
+      panel.style.height = "0px";
+      panel.style.opacity = "0";
+      setTimeout(() => panel.remove(), 600);
     }
 
     function buildPanel(p) {
@@ -170,9 +175,8 @@
 
     function openPiece(tile, p, opts) {
       opts = opts || {};
-      const same = openTile === tile;
+      if (openTile === tile) { closePanel(); return; }   // clicking the open piece again closes it
       closePanel(true);
-      if (same) return;   // clicking the open piece again closes it
 
       const tiles = [...grid.querySelectorAll(".tile")];
       const idx = tiles.indexOf(tile);
