@@ -10,7 +10,7 @@
     id      : a short unique name with no spaces (used in the page link)
     image   : path to the photo, e.g. "images/my-photo.jpg"
               (put your photos in the "images" folder).
-              Leave it as "" and that square stays blank and can't be clicked.
+              Leave it as "" and that piece is hidden from the site.
     title   : the name of the piece
     details : any facts you want listed, as "Label": "Value" pairs.
               Add or remove lines freely.
