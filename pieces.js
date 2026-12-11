@@ -49,7 +49,10 @@ const PIECES = [
     id: "black-cargo-shorts",
     image: "images/black-cargo-shorts.jpg",
     title: "S/S16 RICK OWENS CYCLOPS BOXER CARGO SHORTS",
-    photos: [],
+    photos: [
+      "images/black-cargo-shorts-1-back.jpg",
+      "images/black-cargo-shorts-2-runway.jpg",
+    ],
     details: {
     },
     essay: `
