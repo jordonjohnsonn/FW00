@@ -34,7 +34,12 @@ const PIECES = [
     id: "raw-denim-jeans",
     image: "images/raw-denim-jeans.jpg",
     title: "F/W16 RICK OWENS MASTODON RAW SELVEDGE DENIM",
-    photos: [],
+    photos: [
+      "images/raw-denim-jeans-1-pocket.jpg",
+      "images/raw-denim-jeans-2-crotch.jpg",
+      "images/raw-denim-jeans-3-waistband-labels.jpg",
+      "images/raw-denim-jeans-4-care-label.jpg",
+    ],
     details: {
     },
     essay: `
