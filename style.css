@@ -154,6 +154,7 @@ img { display: block; max-width: 100%; }
   width: 1.55em;
   height: 0.78em;
   vertical-align: 0;
+  transform: translateY(0.05em);   /* centres the infinity on the middle of the 00 */
   fill: none;
   stroke: currentColor;
   stroke-width: 1.05;
