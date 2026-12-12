@@ -57,6 +57,11 @@ const PIECES = [
     details: {
     },
     essay: `
+My first impression of these was that they were immediately one of my favourite pairs of shorts I have ever owned. The way the material wears is beautiful to me. The slight fading and the way they sit on my body was everything I could've asked for and more. They were labeled a size 30 on Grailed, but I did find they fit pretty loose around the waist, more like a 32. I am unsure of the actual size due to the tag being completely worn out, but I was nonetheless extremely happy with these, and they will be staying in my rotation for a long time.
+
+Rick Owens is an American designer who founded his brand in 1994. Known for often eccentric and very dark-themed pieces, most of his work focuses on black and unique silhouettes. I have been drawn to his pieces for as long as I can remember, as most of my wardrobe is black, and I have always loved the work he did on denim especially. For me, the denim from Rick Owens was always the biggest standout. While I was never a big fan of the drop crotch look on some of the pants, I could always appreciate the direction he was taking his work and see the uniqueness in his vision. A great example that comes to mind is the Cyclops collection.
+
+The men's side of the collection, released for spring/summer 2016, was very heavily inspired by military gear, more specifically the M65 field jacket. Rick would push these pieces heavily into his own world of creativity, making a lot of the pieces feel very extreme and in your face while still staying true to the original military reference. These shorts are a perfect example of that, with the cargo pockets keeping the military aesthetic he was going for while the silhouette makes them feel completely Rick.
 `,
   },
   {
