@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FW00</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=mxjp8o2n">
+  <link rel="stylesheet" href="style.css?v=mxjrbfd4">
   <script>
     // Play the intro once per visit (not when coming back from a piece page),
     // and never for people who have asked their device for reduced motion.
@@ -28,8 +28,8 @@
 
   <footer class="site-footer" id="site-footer"></footer>
 
-  <script src="pieces.js?v=mxjp8o2n"></script>
-  <script src="slug.js?v=mxjp8o2n"></script>
+  <script src="pieces.js?v=mxjrbfd4"></script>
+  <script src="slug.js?v=mxjrbfd4"></script>
   <script>
     const footer = document.getElementById("site-footer");
     // "@CLOSETFW00" repeated across the full width of the footer.
@@ -268,10 +268,22 @@
       h1.style.transform = "translateY(" + dy + "px)";
       requestAnimationFrame(() => requestAnimationFrame(() => h1.classList.add("letters-in")));
 
+      // A thin grey line under the name: grows out from the centre while the name is held, then fades away.
+      const bar = document.createElement("div");
+      bar.className = "intro-bar";
+      bar.innerHTML = "<i></i>";
+      const cs = h1.querySelectorAll(".ch"); const w = Math.round(cs[cs.length-1].getBoundingClientRect().right - cs[0].getBoundingClientRect().left);
+      bar.style.width = w + "px"; bar.style.marginLeft = -Math.round(w / 2) + "px";
+      bar.style.top = Math.round(window.innerHeight / 2 + r.height / 2 + 22) + "px";
+      document.body.append(bar);
+      setTimeout(() => { bar.classList.add("on"); requestAnimationFrame(() => bar.classList.add("run")); }, 450);
+
       let settled = false;
       function settle() {
         if (settled) return;
         settled = true;
+        bar.classList.add("done");
+        setTimeout(() => { bar.classList.remove("on"); setTimeout(() => bar.remove(), 600); }, 150);
         h1.classList.add("moving");
         h1.style.transform = "translateY(0)";
         setTimeout(revealGrid, 1000);

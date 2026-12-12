@@ -180,6 +180,20 @@ img { display: block; max-width: 100%; }
 .site-header h1.moving { transition: transform 1.3s cubic-bezier(0.7, 0, 0.2, 1); }
 
 html.intro, html.intro body { overflow: hidden; }
+
+/* Loading line under the name during the intro */
+.intro-bar {
+  position: fixed; left: 50%; width: 64px; margin-left: -32px; height: 1px;
+  background: transparent; overflow: hidden; z-index: 5;
+  opacity: 0; transition: opacity 0.5s ease;
+}
+.intro-bar.on { opacity: 1; }
+.intro-bar i {
+  position: absolute; inset: 0; background: #9a9a9a;
+  transform: scaleX(0); transform-origin: center;
+}
+.intro-bar.run i { transform: scaleX(1); transition: transform 2.2s cubic-bezier(0.45, 0, 0.2, 1); }
+.intro-bar.done i { transform: scaleX(1); transition: transform 0.25s ease; }
 .site-footer { transition: opacity 1s ease 1.2s; }
 html.intro .site-footer { opacity: 0; }
 
