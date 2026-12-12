@@ -150,11 +150,17 @@ img { display: block; max-width: 100%; }
 }
 .site-footer .row {
   display: flex;
-  justify-content: center;
-  gap: 3.2em;
+  width: max-content;
+  animation: ticker 70s linear infinite;   /* slow, steady drift to the left */
+  will-change: transform;                  /* moves on the graphics card, so it glides instead of stepping */
+  backface-visibility: hidden;
 }
+.site-footer:hover .row { animation-play-state: paused; }
+@keyframes ticker { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+@media (prefers-reduced-motion: reduce) { .site-footer .row { animation: none; } }
 .site-footer .insta {
   flex: none;
+  padding-right: 3.2em;
   color: inherit;
   text-decoration: none;
   transition: color 0.2s;
