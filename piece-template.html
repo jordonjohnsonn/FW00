@@ -5,8 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{TITLE}}</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <!-- Generated from piece-template.html by build.js. Opens the home page with this piece expanded. -->
-  <meta http-equiv="refresh" content="0; url=/#{{SLUG}}">
+  <!-- Link preview card shown when this piece's address is shared -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="FW00">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:url" content="https://fw00.ca/{{SLUG}}/">
+  <meta property="og:image" content="{{IMAGE}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Generated from piece-template.html by build.js. Opens the home page with this piece expanded.
+       (A script redirect, not a meta refresh, so link-preview robots read the tags above.) -->
   <script>location.replace("/#{{SLUG}}");</script>
 </head>
 <body>
